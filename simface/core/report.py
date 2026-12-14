@@ -19,8 +19,12 @@ def sim_colormap():
     from matplotlib.colors import LinearSegmentedColormap
     stops = [(i / 20.0, sim_to_rgb(i / 20.0)) for i in range(21)]
     cmap = LinearSegmentedColormap.from_list("simface", stops, N=256)
-    cmap.set_bad("#e8e8e8")
-    return cmap
+    # matplotlib >= 3.6 用 with_extremes，旧版本退回 set_bad
+    try:
+        return cmap.with_extremes(bad="#e8e8e8")
+    except AttributeError:
+        cmap.set_bad("#e8e8e8")
+        return cmap
 
 
 def write_csvs(outdir, rows, summary, metadata):

@@ -56,7 +56,7 @@ S = 0.5 × S_identity + 0.5 × S_chem
 
 ```bash
 git clone https://github.com/<your-name>/simface.git
-cd simface
+cd simface                 # 必须进入仓库目录再运行
 pip install -e .
 ```
 
@@ -69,6 +69,11 @@ python -m simface --help
 
 依赖只有三个：`numpy`、`scipy`、`matplotlib`。
 **不需要 GPU、不需要 Docker、不需要 PyMOL、不需要联网**（除非用 `--fetch-uniprot`）。
+
+> Windows 上如果 `simface` 命令找不到，先用 `python -m simface`；
+> 或把 `%LOCALAPPDATA%\Programs\Python\PythonXX\Scripts` 加进 PATH。
+
+环境验证记录（依赖冲突、numpy 2.x、Python 版本）见 [VERIFICATION.md](VERIFICATION.md)。
 
 ---
 
@@ -354,6 +359,14 @@ A：可以，用 `--batch`。每个 PDB 独立算一套。
 **Q：支持 mmCIF 吗？**
 A：目前只支持 PDB。用 `pdb-tools` 或 PyMOL 转换：
 `pymol -cq model.cif -d "save model.pdb"`。
+
+**Q：`import simface` 报 `no attribute '__version__'`？**
+A：你在克隆目录的**上一级**运行了 Python。Python 先看到同名文件夹，
+把它当成空的命名空间包。`cd` 进仓库目录即可，或直接用 `simface` 命令。
+
+**Q：装了以后命令找不到？**
+A：`pip install --user -e .` 时脚本会装到用户目录，检查 PATH；
+或直接用 `python -m simface`。
 
 ---
 
