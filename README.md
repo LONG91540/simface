@@ -55,7 +55,7 @@ S = 0.5 × S_identity + 0.5 × S_chem
 ## 安装
 
 ```bash
-git clone https://github.com/<your-name>/simface.git
+git clone https://github.com/LONG91540/simface.git
 cd simface                 # 必须进入仓库目录再运行
 pip install -e .
 ```
@@ -378,7 +378,7 @@ A：`pip install --user -e .` 时脚本会装到用户目录，检查 PATH；
 @software{simface2026,
   title  = {simface: interface similarity pre-flight check for cross-species binder design},
   year   = {2026},
-  note   = {https://github.com/<your-name>/simface}
+  note   = {https://github.com/LONG91540/simface}
 }
 ```
 
